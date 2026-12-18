@@ -1,0 +1,21 @@
+---
+import Card from '../commons/Card.astro';
+import SkillsCarousel from './SkillsCarousel.astro';
+import Vue from '../assets/Vue.astro';
+import Node from '../assets/Node.astro';
+import Ionic from '../assets/Ionic.astro';
+import Js from '../assets/Js.astro';
+import Mixpanel from '../assets/Mixpanel.astro';
+import Playwright from '../assets/Playwright.astro';
+import Git from '../assets/Git.astro';
+const icons = [Vue, Node, Ionic, Js, Mixpanel, Playwright, Git];
+const es = Astro.currentLocale === 'es';
+const skills = [["Frontend & Architecture", "Frontend y arquitectura", ["Vue · TypeScript · JavaScript", "Domain-based modules · Screaming Architecture", "Design tokens · Storybook · npm", "TanStack Table · TanStack Query"], ["Vue · TypeScript · JavaScript", "Módulos por dominio · Screaming Architecture", "Tokens de diseño · Storybook · npm", "TanStack Table · TanStack Query"]], ["Backend & Cloud", "Backend y cloud", ["Node.js · Express · REST APIs · BFF · Redis", "AWS: Lambda, S3, DynamoDB, API Gateway", "Secrets Manager · Step Functions · SQS · CloudFront", "Clean & hexagonal architecture · Circuit Breaker"], ["Node.js · Express · APIs REST · BFF · Redis", "AWS: Lambda, S3, DynamoDB, API Gateway", "Secrets Manager · Step Functions · SQS · CloudFront", "Arquitectura limpia y hexagonal · Circuit Breaker"]], ["Mobile", "Móvil", ["Vue · Ionic · Capacitor", "Passkeys · native biometrics · TOTP", "Appflow · TestFlight · Google Play Console"], ["Vue · Ionic · Capacitor", "Passkeys · biometría nativa · TOTP", "Appflow · TestFlight · Google Play Console"]], ["AI & Developer Experience", "IA y experiencia de desarrollo", ["Claude Code · Codex · Cursor · MCP", "Spec-driven development · agent workflows", "Reusable rules, commands, skills and subagents"], ["Claude Code · Codex · Cursor · MCP", "Desarrollo guiado por especificaciones y agentes", "Reglas, comandos, skills y subagentes reutilizables"]], ["Security, Observability & Analytics", "Seguridad, observabilidad y analítica", ["Auth0: MFA, SSO, roles, claims, Actions, M2M", "OpenTelemetry · New Relic · CloudWatch · Mixpanel", "Harness Feature Flags (formerly Split.io)"], ["Auth0: MFA, SSO, roles, claims, Actions, M2M", "OpenTelemetry · New Relic · CloudWatch · Mixpanel", "Harness Feature Flags (antes Split.io)"]], ["Testing & CI/CD", "Pruebas y CI/CD", ["Playwright E2E · Jest · mocks", "Jenkins · Ionic Appflow"], ["Playwright E2E · Jest · mocks", "Jenkins · Ionic Appflow"]], ["Engineering Leadership", "Liderazgo de ingeniería", ["Technical direction · multidisciplinary collaboration", "Mentoring · hiring · performance reviews · career plans"], ["Dirección técnica · colaboración multidisciplinaria", "Mentoría · selección · desempeño · planes de carrera"]]];
+---
+<aside>
+<h2 class="text-5xl font-semibold text-center">{es ? 'Habilidades' : 'Skills'}</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-12">
+{skills.map((item, index) => <Card class="p-8 h-auto max-w-full"><h3 class="text-xl font-semibold mb-4 flex gap-3 items-center"><span aria-hidden="true">{(() => { const Icon = icons[index]; return <Icon class="size-7 shrink-0"/>; })()}</span>{item[es ? 1 : 0]}</h3><hr class="border-slate-700"/><ul class="mt-4 space-y-3">{(item[es ? 3 : 2] as string[]).map(skill => <li class="text-base leading-relaxed opacity-85">{skill}</li>)}</ul></Card>)}
+</div>
+<p class="mb-8 opacity-75">{es ? 'Experiencia previa: React, Angular, SQL y MongoDB.' : 'Earlier experience: React, Angular, SQL and MongoDB.'}</p>
+</aside><SkillsCarousel/>

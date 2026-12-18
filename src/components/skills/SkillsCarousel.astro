@@ -1,0 +1,93 @@
+---
+import Angular from '../assets/Angular.astro';
+import AstroLogo from '../assets/AstroLogo.astro';
+import Bootstrap from '../assets/Bootstrap.astro';
+import CssLogo from '../assets/CssLogo.astro';
+import Express from '../assets/Express.astro';
+import Git from '../assets/Git.astro';
+import Github from '../assets/Github.astro';
+import Html from '../assets/Html.astro';
+import Ionic from '../assets/Ionic.astro';
+import Jasmine from '../assets/Jasmine.astro';
+import Jest from '../assets/Jest.astro';
+import Js from '../assets/Js.astro';
+import Mongo from '../assets/Mongo.astro';
+import Node from '../assets/Node.astro';
+import Pinia from '../assets/Pinia.astro';
+import Playwright from '../assets/Playwright.astro';
+import React from '../assets/React.astro';
+import Sass from '../assets/Sass.astro';
+import Storybook from '../assets/Storybook.astro';
+import Tailwind from '../assets/Tailwind.astro';
+import Typescript from '../assets/Typescript.astro';
+import Vite from '../assets/Vite.astro';
+import Vue from '../assets/Vue.astro';
+
+const logos = [
+  { name: 'Angular', component: Angular },
+  { name: 'Astro', component: AstroLogo },
+  { name: 'Bootstrap', component: Bootstrap },
+  { name: 'Css', component: CssLogo },
+  { name: 'Express', component: Express },
+  { name: 'Git', component: Git },
+  { name: 'Github', component: Github },
+  { name: 'Html', component: Html },
+  { name: 'Ionic', component: Ionic },
+  { name: 'Jasmine', component: Jasmine },
+  { name: 'Jest', component: Jest },
+  { name: 'Javascript', component: Js },
+  { name: 'Mongo DB', component: Mongo },
+  { name: 'Node', component: Node },
+  { name: 'Pinia', component: Pinia },
+  { name: 'Playwright', component: Playwright },
+  { name: 'React', component: React },
+  { name: 'Sass', component: Sass },
+  { name: 'Storybook', component: Storybook },
+  { name: 'Tailwind', component: Tailwind },
+  { name: 'Typescript', component: Typescript },
+  { name: 'Vite', component: Vite },
+  { name: 'Vue', component: Vue },
+];
+---
+
+<button type="button" id="skills-motion" class="mb-4 px-4 py-2 rounded-full border border-white/20" aria-pressed="false">{Astro.currentLocale === 'es' ? 'Pausar iconos' : 'Pause icons'}</button>
+<div aria-hidden="true"
+  class="skills-carousel relative m-auto w-full overflow-hidden bg-carousel-gradient before:absolute before:left-0 before:top-0 before:z-[2] before:h-full before:w-[100px] before:bg-carousel-gradient before:content-[''] after:absolute after:right-0 after:top-0 after:z-[2] after:h-full after:w-[100px] after:-scale-x-100 after:bg-carousel-gradient after:content-[''] grayscale hover:grayscale-0 transition-all duration-300 ease-in-out before:transition-all before:duration-300 before:ease-in-out after:transition-all after:duration-300 after:ease-in-out"
+>
+  <div class="skills-track flex w-max">
+    {
+      logos.map((logo) => (
+        <div class="slide shrink-0 flex flex-col w-[100px] items-center justify-center me-9">
+          <logo.component class="size-10" />
+          <p class='text-xs mt-2 text-center'>{logo.name}</p>
+        </div>
+      ))
+    }
+    {
+      logos.map((logo) => (
+        <div class="slide shrink-0 flex flex-col w-[100px] items-center justify-center me-9">
+          <logo.component class="size-10" />
+          <p class='text-xs mt-2 text-center'>{logo.name}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+.skills-track { animation: skills-scroll 45s linear infinite;  }
+.skills-carousel:hover .skills-track { animation-play-state: paused; }
+@keyframes skills-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .skills-track { animation: none; flex-wrap: wrap; width: 100%; gap: 1rem; } }
+</style>
+
+<script>
+const button = document.querySelector<HTMLButtonElement>('#skills-motion');
+button?.addEventListener('click', () => {
+ const paused = button.getAttribute('aria-pressed') !== 'true';
+ button.setAttribute('aria-pressed', String(paused));
+ const track = document.querySelector<HTMLElement>('.skills-track');
+ if (track) track.style.animationPlayState = paused ? 'paused' : '';
+ button.textContent = document.documentElement.lang === 'es' ? (paused ? 'Animar iconos' : 'Pausar iconos') : (paused ? 'Animate icons' : 'Pause icons');
+});
+</script>
