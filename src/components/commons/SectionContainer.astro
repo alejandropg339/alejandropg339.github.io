@@ -16,16 +16,16 @@ const { class: className, id } = Astro.props
   section:not(#home) {
 		animation: reveal linear both;
 		animation-timeline: view();
-    animation-range: entry 20% cover 30%;
+    animation-range: entry 0% entry 100%;
 	}
 
   }
   }
   @keyframes reveal {
     from {
-      opacity: 0;
-      transform: translateY(40px);
-      scale: 0.9;
+      opacity: 0.25;
+      transform: translateY(24px);
+      scale: 0.98;
     }
     to {
       opacity: 1;
