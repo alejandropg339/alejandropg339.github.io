@@ -74,9 +74,9 @@ const logos = [
 </div>
 
 <style>
-.skills-track { animation: skills-scroll 5s ease-out 1;  }
+.skills-track { animation: skills-scroll 45s linear infinite;  }
 .skills-carousel:hover .skills-track { animation-play-state: paused; }
-@keyframes skills-scroll { to { transform: translateX(-100px); } }
+@keyframes skills-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .skills-track { animation: none; flex-wrap: wrap; width: 100%; gap: 1rem; } }
 </style>
 
