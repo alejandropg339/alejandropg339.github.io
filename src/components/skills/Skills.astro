@@ -17,5 +17,4 @@ const skills = [["Frontend & Architecture", "Frontend y arquitectura", ["Vue · 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-12">
 {skills.map((item, index) => <Card class="p-8 h-auto max-w-full"><h3 class="text-xl font-semibold mb-4 flex gap-3 items-center"><span aria-hidden="true">{(() => { const Icon = icons[index]; return <Icon class="size-7 shrink-0"/>; })()}</span>{item[es ? 1 : 0]}</h3><hr class="border-slate-700"/><ul class="mt-4 space-y-3">{(item[es ? 3 : 2] as string[]).map(skill => <li class="text-base leading-relaxed opacity-85">{skill}</li>)}</ul></Card>)}
 </div>
-<p class="mb-8 opacity-75">{es ? 'Experiencia previa: React, Angular, SQL y MongoDB.' : 'Earlier experience: React, Angular, SQL and MongoDB.'}</p>
 </aside><SkillsCarousel/>

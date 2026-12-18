@@ -50,7 +50,6 @@ const logos = [
 ];
 ---
 
-<button type="button" id="skills-motion" class="mb-4 px-4 py-2 rounded-full border border-white/20" aria-pressed="false">{Astro.currentLocale === 'es' ? 'Pausar iconos' : 'Pause icons'}</button>
 <div aria-hidden="true"
   class="skills-carousel relative m-auto w-full overflow-hidden bg-carousel-gradient before:absolute before:left-0 before:top-0 before:z-[2] before:h-full before:w-[100px] before:bg-carousel-gradient before:content-[''] after:absolute after:right-0 after:top-0 after:z-[2] after:h-full after:w-[100px] after:-scale-x-100 after:bg-carousel-gradient after:content-[''] grayscale hover:grayscale-0 transition-all duration-300 ease-in-out before:transition-all before:duration-300 before:ease-in-out after:transition-all after:duration-300 after:ease-in-out"
 >
@@ -75,19 +74,10 @@ const logos = [
 </div>
 
 <style>
-.skills-track { animation: skills-scroll 45s linear infinite;  }
+.skills-track { animation: skills-scroll 5s ease-out 1;  }
 .skills-carousel:hover .skills-track { animation-play-state: paused; }
-@keyframes skills-scroll { to { transform: translateX(-50%); } }
+@keyframes skills-scroll { to { transform: translateX(-100px); } }
 @media (prefers-reduced-motion: reduce) { .skills-track { animation: none; flex-wrap: wrap; width: 100%; gap: 1rem; } }
 </style>
 
-<script>
-const button = document.querySelector<HTMLButtonElement>('#skills-motion');
-button?.addEventListener('click', () => {
- const paused = button.getAttribute('aria-pressed') !== 'true';
- button.setAttribute('aria-pressed', String(paused));
- const track = document.querySelector<HTMLElement>('.skills-track');
- if (track) track.style.animationPlayState = paused ? 'paused' : '';
- button.textContent = document.documentElement.lang === 'es' ? (paused ? 'Animar iconos' : 'Pausar iconos') : (paused ? 'Animate icons' : 'Pause icons');
-});
-</script>
+
