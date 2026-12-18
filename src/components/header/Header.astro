@@ -85,7 +85,7 @@ const avalibleLocales = locales.filter(
           ))
         }
 
-        <div class="flex items-center space-x-1 rtl:space-x-reverse">
+        <div class="relative flex items-center space-x-1 rtl:space-x-reverse">
           <span>|</span>
           <button
             type="button"
@@ -97,7 +97,7 @@ const avalibleLocales = locales.filter(
           </button>
           <!-- Dropdown -->
           <div
-            class="z-50 hidden my-4 text-base list-none divide-y divide-gray-100 rounded-lg shadow bg-gray-800"
+            class="absolute top-full right-0 mt-2 min-w-28 z-50 hidden text-base list-none divide-y divide-gray-100 rounded-lg shadow bg-gray-800"
             id="language-dropdown-menu-descktop"
           >
             <ul class="py-2 font-medium" role="none">
@@ -107,7 +107,7 @@ const avalibleLocales = locales.filter(
                     <a
                       href={item.path}
                       class="block px-4 py-2 text-sm hover:bg-[#ffffff24] "
-                      role="menuitem"
+                      hreflang={item.label.toLowerCase()}
                     >
                       <div class="inline-flex items-center">
                         <div class="flex">
@@ -128,7 +128,7 @@ const avalibleLocales = locales.filter(
 
   <aside class="block lg:hidden">
     <nav
-      class="fixed w-full z-50 backdrop-blur-[12px] backdrop-filter bg-[hsla(0,0%,100%,.01)]"
+      class="fixed top-0 inset-x-0 w-full z-50 backdrop-blur-[12px] backdrop-filter bg-[hsla(0,0%,100%,.01)]"
     >
       <div
         class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-2"
@@ -139,7 +139,7 @@ const avalibleLocales = locales.filter(
         >
           <Logo class="size-12" />
         </a>
-        <div class="flex items-center space-x-1 rtl:space-x-reverse">
+        <div class="relative flex items-center space-x-1 rtl:space-x-reverse">
           <button
             type="button"
             data-dropdown-toggle="language-dropdown-menu"
@@ -150,7 +150,7 @@ const avalibleLocales = locales.filter(
           </button>
           <!-- Dropdown -->
           <div
-            class="z-50 hidden my-4 text-base list-none divide-y divide-gray-100 rounded-lg shadow bg-gray-800"
+            class="absolute top-full right-0 mt-2 min-w-28 z-50 hidden text-base list-none divide-y divide-gray-100 rounded-lg shadow bg-gray-800"
             id="language-dropdown-menu"
           >
             <ul class="py-2 font-medium" role="none">
@@ -160,7 +160,7 @@ const avalibleLocales = locales.filter(
                     <a
                       href={item.path}
                       class="block px-4 py-2 text-sm hover:bg-[#ffffff24] "
-                      role="menuitem"
+                      hreflang={item.label.toLowerCase()}
                     >
                       <div class="inline-flex items-center">
                         <div class="flex">
@@ -196,11 +196,11 @@ const avalibleLocales = locales.filter(
           </button>
         </div>
         <div
-          class="items-center justify-betweens w-full hidden"
+          class="absolute top-full inset-x-2 max-h-[calc(100dvh-5rem)] overflow-y-auto hidden"
           id="navbar-language"
         >
           <ul
-            class="flex flex-col font-medium p-4 mt-4 border rounded-lg rtl:space-x-reverse backdrop-blur-[20px] backdrop-filter bg-[hsla(0,0%,100%,.01)] border-[#ffffff24]"
+            class="flex flex-col font-medium p-4 mt-2 border rounded-2xl rtl:space-x-reverse backdrop-blur-[20px] backdrop-filter bg-[#16161d] border-[#ffffff24]"
           >
             {
               navItems.map(({ label, title, url }) => (
@@ -266,39 +266,46 @@ const avalibleLocales = locales.filter(
     };
   });
 
-  const mobileMenuContent = document.querySelector('#navbar-language');
-  const mobileMenuButton = document.querySelector('#button-mobile-menu');
-  const mobileItemsMenu = document.querySelectorAll('[data-mobile-item]');
-
-  document.querySelectorAll<HTMLButtonElement>('[data-dropdown-toggle]').forEach(button => {
+  const mobileMenuContent = document.querySelector<HTMLElement>('#navbar-language');
+  const mobileMenuButton = document.querySelector<HTMLButtonElement>('#button-mobile-menu');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-dropdown-toggle]')];
+  const closeMenus = () => {
+    mobileMenuContent?.classList.add('hidden');
+    mobileMenuButton?.setAttribute('aria-expanded', 'false');
+    buttons.forEach(button => {
+      document.getElementById(button.dataset.dropdownToggle!)?.classList.add('hidden');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  };
+  buttons.forEach(button => {
     const panel = document.getElementById(button.dataset.dropdownToggle!);
-    button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-controls', panel?.id ?? '');
+    button.setAttribute('aria-expanded', 'false');
     button.addEventListener('click', () => {
-      const open = panel?.classList.toggle('hidden') === false;
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      closeMenus();
+      panel?.classList.toggle('hidden', !open);
       button.setAttribute('aria-expanded', String(open));
     });
-    document.addEventListener('click', event => {
-      if (!button.contains(event.target as Node) && !panel?.contains(event.target as Node)) {
-        panel?.classList.add('hidden'); button.setAttribute('aria-expanded', 'false');
-      }
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { panel?.classList.add('hidden'); button.setAttribute('aria-expanded', 'false'); }
-    });
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { mobileMenuContent?.classList.add('hidden'); mobileMenuButton?.setAttribute('aria-expanded', 'false'); }
   });
   mobileMenuButton?.addEventListener('click', () => {
-    mobileMenuContent?.classList.toggle('hidden');
-    mobileMenuButton?.setAttribute('aria-expanded', String(!mobileMenuContent?.classList.contains('hidden')));
+    const open = mobileMenuButton.getAttribute('aria-expanded') !== 'true';
+    closeMenus();
+    mobileMenuContent?.classList.toggle('hidden', !open);
+    mobileMenuButton.setAttribute('aria-expanded', String(open));
   });
-
-  mobileItemsMenu.forEach((item) => {
-    item.addEventListener('click', () => {
-      mobileMenuContent?.classList.add('hidden');
-      mobileMenuButton?.setAttribute('aria-expanded', 'false');
-    });
+  document.addEventListener('click', event => {
+    const target = event.target as Node;
+    if (!mobileMenuButton?.contains(target) && !mobileMenuContent?.contains(target) &&
+        !buttons.some(button => button.contains(target) || document.getElementById(button.dataset.dropdownToggle!)?.contains(target))) closeMenus();
   });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const active = buttons.find(button => button.getAttribute('aria-expanded') === 'true') ??
+      (mobileMenuButton?.getAttribute('aria-expanded') === 'true' ? mobileMenuButton : null);
+    closeMenus();
+    active?.focus();
+  });
+  document.querySelectorAll('header a').forEach(link => link.addEventListener('click', closeMenus));
+  matchMedia('(min-width: 1024px)').addEventListener('change', closeMenus);
 </script>
