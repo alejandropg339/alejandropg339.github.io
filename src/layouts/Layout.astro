@@ -42,7 +42,14 @@ const { title } = Astro.props;
 	:focus-visible { outline: 2px solid #fb923c; outline-offset: 5px; }
   .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 100; background: #16161d; padding: 1rem; border-radius: 1rem; }
   .skip-link:focus { top: 1rem; }
-  body { overflow-x: clip; }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+  body { margin: 0; }
+  main { min-width: 0; }
   h1, h2, h3 { text-wrap: balance; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
